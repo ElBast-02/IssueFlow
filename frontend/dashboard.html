@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Issue Flow - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container wide">
+    <div class="top-bar">
+      <h1>Issue Flow Dashboard</h1>
+      <button onclick="logout()">Logout</button>
+    </div>
+
+    <p id="welcome"></p>
+
+    <h2>Add / Update Issue</h2>
+
+    <form id="issueForm">
+      <input type="hidden" id="issueId">
+
+      <input type="text" id="title" placeholder="Issue title">
+
+      <textarea id="description" placeholder="Issue description"></textarea>
+
+      <select id="priority">
+        <option value="">Select Priority</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <select id="status">
+        <option value="">Select Status</option>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Closed">Closed</option>
+      </select>
+
+      <input type="text" id="assignedTo" placeholder="Assigned to">
+
+      <button type="submit">Save Issue</button>
+      <button type="button" onclick="clearForm()">Clear</button>
+    </form>
+
+    <p id="message"></p>
+
+    <h2>Search and Filter</h2>
+
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Search by title">
+
+      <select id="statusFilter">
+        <option value="">All Statuses</option>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Closed">Closed</option>
+      </select>
+
+      <select id="priorityFilter">
+        <option value="">All Priorities</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <button onclick="loadIssues()">Apply</button>
+    </div>
+
+    <h2>My Issues</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Assigned To</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="issueTableBody"></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
